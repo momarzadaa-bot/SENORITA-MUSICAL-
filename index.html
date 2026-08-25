@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>SENO</title>
+
+<style>
+body{
+    margin:0;
+    background:#050510;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+.login{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:#0b0b20;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px #00aaff;
+}
+
+h1{
+    color:#00aaff;
+    text-shadow:0 0 20px #00aaff;
+}
+
+input{
+    padding:15px;
+    border-radius:10px;
+    border:none;
+    margin:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:#00aaff;
+    color:white;
+    cursor:pointer;
+}
+
+.main{
+    display:none;
+}
+
+header{
+    padding:20px;
+    font-size:35px;
+    color:#00aaff;
+    text-shadow:0 0 20px #00aaff;
+}
+
+.container{
+    display:flex;
+}
+
+.menu{
+    width:220px;
+    background:#09091a;
+    padding:20px;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+}
+
+.song{
+    background:#10102b;
+    padding:20px;
+    margin:15px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.song:hover{
+    box-shadow:0 0 20px #00aaff;
+}
+
+.player{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#08081a;
+    padding:15px;
+    text-align:center;
+}
+
+input[type=range]{
+    width:300px;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<div class="login" id="login">
+
+<div class="box">
+
+<h1>SENO</h1>
+
+<p>Giriş yap</p>
+
+<input id="pass" type="password" placeholder="Şifre">
+
+<br>
+
+<button onclick="giris()">Giriş</button>
+
+</div>
+
+</div>
+
+
+
+<div class="main" id="main">
+
+
+<header>
+🎧 SENO
+</header>
+
+
+<div class="container">
+
+
+<div class="menu">
+
+<h3>Menü</h3>
+
+<p>Ana Sayfa</p>
+
+<p>Favoriler</p>
+
+<p>Çalma Listeleri</p>
+
+</div>
+
+
+
+<div class="content">
+
+<h2>Şarkılar</h2>
+
+
+<div class="song" onclick="playSong('music1.mp3')">
+🔥 Gece Modu
+</div>
+
+
+<div class="song" onclick="playSong('music2.mp3')">
+🌌 Neon Rüya
+</div>
+
+
+<div class="song" onclick="playSong('music3.mp3')">
+⚡ Enerji
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="player">
+
+<div id="name">
+Şarkı seç
+</div>
+
+<audio id="audio"></audio>
+
+<br>
+
+<button onclick="play()">▶</button>
+
+<button onclick="pause()">⏸</button>
+
+<br><br>
+
+Ses:
+
+<input id="volume" type="range" min="0" max="1" step="0.01">
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+function giris(){
+
+let sifre=document.getElementById("pass").value;
+
+
+if(sifre=="1903"){
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+
+}else{
+
+alert("Yanlış şifre!");
+
+}
+
+}
+
+
+
+let audio=document.getElementById("audio");
+
+
+
+function playSong(song){
+
+audio.src=song;
+
+audio.play();
+
+document.getElementById("name").innerHTML="Çalıyor: "+song;
+
+}
+
+
+
+function play(){
+
+audio.play();
+
+}
+
+
+
+function pause(){
+
+audio.pause();
+
+}
+
+
+
+document.getElementById("volume").oninput=function(){
+
+audio.volume=this.value;
+
+}
+
+
+</script>
+
+
+</body>
+</html>
